@@ -1,0 +1,13 @@
+# Environment variables (contains API keys)
+.env
+
+# Generated extension runtime config from .env
+extension/config.json
+
+# Personal career profile (keep private; use career-profile.example.md as template)
+career-profile.md
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.log

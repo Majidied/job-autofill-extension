@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CareerFill AI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>CareerFill AI</h1>
+    <button id="fillBtn" class="primary">Auto-Fill Page</button>
+  </header>
+
+  <div id="status" class="status hidden"></div>
+
+  <section>
+    <div class="row-between">
+      <label for="careerProfile">Career Profile (Markdown)</label>
+      <label class="file-btn">Import .md<input type="file" id="importMd" accept=".md,.txt" hidden></label>
+    </div>
+    <textarea id="careerProfile" rows="7" placeholder="Paste or import your career-profile.md..."></textarea>
+  </section>
+
+  <details>
+    <summary>Model Settings (Primary: Gemini Cloud, Secondary: Local)</summary>
+    <label for="geminiApiKey">Gemini API Key (Primary)</label>
+    <input type="password" id="geminiApiKey" placeholder="AIza...">
+
+    <label for="geminiModel">Gemini Model</label>
+    <input type="text" id="geminiModel" placeholder="gemini-3.5-flash-lite">
+
+    <label for="localEndpoint">Local Model Endpoint (Secondary)</label>
+    <input type="text" id="localEndpoint" placeholder="http://localhost:11434/api/chat">
+
+    <label for="localModel">Local Model Name</label>
+    <input type="text" id="localModel" placeholder="qwen3.5:4b">
+  </details>
+
+  <details id="logsDetails">
+    <summary>Debug Logs</summary>
+    <div class="row-between" style="margin-top:6px;">
+      <button id="refreshLogsBtn" type="button">Refresh</button>
+      <div>
+        <button id="exportLogsBtn" type="button">Export JSON</button>
+        <button id="clearLogsBtn" type="button">Clear</button>
+      </div>
+    </div>
+    <pre id="logsView" class="logs-view">No logs yet.</pre>
+  </details>
+
+  <footer>
+    <button id="saveBtn">Save Settings</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
